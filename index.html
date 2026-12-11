@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="442 Bus — Северск — Томск. Отслеживание маршрута автобуса №442.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>442 Bus</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">442</div>
+        <div><div class="brand-name">BUS TRACKER</div><div class="brand-sub">Северск — Томск</div></div>
+      </div>
+      <a class="round-btn site-link" href="https://xn--80aasi5akda.online/" target="_blank" rel="noopener" aria-label="Открыть источник данных" title="Источник данных">↗</a>
+    </header>
+
+    <section class="route-card">
+      <div class="route-heading">
+        <div><span class="eyebrow">МАРШРУТ</span><h1>Автобус №442</h1></div>
+        <span class="route-pill"><i></i> Северск ↔ Томск</span>
+      </div>
+      <p class="route-description">Выбери маршрут №442 прямо на карте. Источник отображает транспортные средства, которые передают координаты.</p>
+    </section>
+
+    <section class="map-section">
+      <div class="map-title"><div><span class="eyebrow">ЖИВАЯ КАРТА</span><h2>Автобусы на карте</h2></div><span class="live-state source-state"><span class="pulse"></span> Пассажир-Онлайн</span></div>
+      <iframe id="liveMap" class="live-map" src="https://map.xn--80aasi5akda.online/map" title="Карта общественного транспорта Томска и Северска" loading="eager" allow="geolocation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="map-legend"><span>На карте нажми «Выбрать маршрут» и найди №442.</span></div>
+    </section>
+
+    <section class="status-card">
+      <div class="status-icon">⌁</div>
+      <div class="status-copy">
+        <b>Данные поступают с Пассажир-Онлайн</b>
+        <p>Приложение показывает карту исходного сервиса. Если перевозчик временно не передаёт GPS, на карте появится сообщение самого сервиса — приложение не подменяет его выдуманными координатами.</p>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <a class="info-tile" href="https://xn--80aasi5akda.online/" target="_blank" rel="noopener">
+        <span class="tile-icon">↗</span><span><b>Источник данных</b><small>Пассажир-Онлайн</small></span><span class="chevron">↗</span>
+      </a>
+      <button class="info-tile" id="refreshBtn">
+        <span class="tile-icon">↻</span><span><b>Обновить данные</b><small id="updatedAt">Проверить подключение</small></span><span class="chevron">↻</span>
+      </button>
+    </section>
+
+    <footer>442 BUS <span>•</span> Неофициальное приложение</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
